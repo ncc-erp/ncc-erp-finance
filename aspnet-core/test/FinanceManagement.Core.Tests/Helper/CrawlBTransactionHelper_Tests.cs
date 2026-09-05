@@ -68,6 +68,27 @@ namespace FinanceManagement.Core.Tests.Helper
             Assert.Equal("19034753333339", result.AccountNumber);
             Assert.Equal(70592223, result.TransactionAmount);
             Assert.Equal(955190940, result.Balance);
+
+
         }
+
+         [Fact]
+        public void ExtractBTransaction_USD()
+        {
+
+            // Arrange
+            string input = @"TK 18123456789026 So tien GD:+USD 1,123.00 So du:USD 1,107,321.16 FT56543456788888 LT45454545544 1/SpeedyDD Tra ding Ltd 2/Mykonos, 5, ARBAJ 124, A partment/ 2/Office 402 3/CY/Larnaca ,6058.INV 36./INS/REVOGB2LXXX. NGAN HANG NUOC NGOAI THU PHI USD0 ..";
+
+            // Act
+            var result = CrawlBTransactionHelper.ExtractBTransaction(input);
+
+          
+            // Assert
+            Assert.Equal("18123456789026", result.AccountNumber);
+            Assert.Equal(1123, result.TransactionAmount);
+            Assert.Equal(1107321.16, result.Balance);
+
+        }
+
     }
 }
