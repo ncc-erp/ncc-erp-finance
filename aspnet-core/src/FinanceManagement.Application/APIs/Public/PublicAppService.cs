@@ -45,6 +45,7 @@ namespace FinanceManagement.APIs.Public
             return result;
         }
         [HttpGet]
+        [AbpAuthorize]
         public async Task UpdateIncomingEntry()
         {
             using (CurrentUnitOfWork.DisableFilter(AbpDataFilters.MayHaveTenant))
