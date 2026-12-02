@@ -37,7 +37,7 @@ namespace FinanceManagement.Authorization.Accounts
 
             return new IsTenantAvailableOutput(TenantAvailabilityState.Available, tenant.Id);
         }
-
+        [AbpAuthorize]
         public async Task<RegisterOutput> Register(RegisterInput input)
         {
             var user = await _userRegistrationManager.RegisterAsync(

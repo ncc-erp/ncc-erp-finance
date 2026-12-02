@@ -47,6 +47,7 @@ using FinanceManagement.APIs.Report.Dto;
 
 namespace FinanceManagement.APIs.Report
 {
+    [AbpAuthorize]
     public class ReportAppService : FinanceManagementAppServiceBase
     {
         private readonly IWebHostEnvironment _hostingEnvironment;

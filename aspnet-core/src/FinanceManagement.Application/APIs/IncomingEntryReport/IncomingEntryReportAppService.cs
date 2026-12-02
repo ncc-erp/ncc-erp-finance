@@ -20,6 +20,7 @@ using System.Threading.Tasks;
 
 namespace FinanceManagement.APIs.IncomingEntryReport
 {
+    [AbpAuthorize]
     public class IncomingEntryReportAppService : FinanceManagementAppServiceBase
     {
         private readonly IMyUserManager _myUserManager;
