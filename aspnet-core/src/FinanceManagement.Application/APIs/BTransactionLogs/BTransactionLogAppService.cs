@@ -10,6 +10,9 @@ using FinanceManagement.APIs.BTransactionLogs.Dtos;
 using FinanceManagement.Paging;
 using FinanceManagement.Extension;
 using Abp.Linq.Extensions;
+using Abp.Authorization;
+using FinanceManagement.Authorization;
+
 
 namespace FinanceManagement.APIs.BTransactionLogs
 {
