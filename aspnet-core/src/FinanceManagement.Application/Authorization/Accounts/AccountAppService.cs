@@ -40,7 +40,7 @@ namespace FinanceManagement.Authorization.Accounts
        
         public async Task<RegisterOutput> Register(RegisterInput input)
         {
-           
+          return null;           
         }
     }
 }
