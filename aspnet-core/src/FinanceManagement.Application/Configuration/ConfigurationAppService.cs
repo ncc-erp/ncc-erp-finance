@@ -27,7 +27,7 @@ namespace FinanceManagement.Configuration
             _appConfiguration = configuration;
         }
 
-        [AbpAllowAnonymous]
+       
         [AbpAuthorize(PermissionNames.Admin_Configuration_View)]
         public async Task<LoginSettingDto> GetLoginSetting()
         {
