@@ -122,6 +122,7 @@ namespace FinanceManagement.APIs.BankAccounts
                 return await query.GetGridResult(query, input);
             }
         }
+         [AbpAuthorize]
         public IQueryable<DetailBankAccountDto> IQGetAllBankAccount()
         {
             var bankTransactions = WorkScope.GetAll<BankTransaction>();
@@ -234,6 +235,8 @@ namespace FinanceManagement.APIs.BankAccounts
             await CurrentUnitOfWork.SaveChangesAsync();
             return "DeActive tài khoản thành công!";
         }
+
+         [AbpAuthorize]
         public async Task<List<DetailBankAccountDto>> GetAll()
         {
             var bankTransactions = WorkScope.GetAll<BankTransaction>();
@@ -277,6 +280,7 @@ namespace FinanceManagement.APIs.BankAccounts
             await WorkScope.DeleteAsync<BankAccount>(id);
         }
         [HttpGet]
+         [AbpAuthorize]
         public async Task<DetailBankAccountDto> Get(long id)
         {
             using (CurrentUnitOfWork.DisableFilter(nameof(IMustHavePeriod)))
@@ -309,6 +313,7 @@ namespace FinanceManagement.APIs.BankAccounts
         }
 
         [HttpGet]
+         [AbpAuthorize]
         public async Task<DetailBankAccountDto> GetByPeriod(long id)
         {
             var bankTransaction = WorkScope.GetAll<BankTransaction>()
@@ -342,6 +347,7 @@ namespace FinanceManagement.APIs.BankAccounts
         }
 
         [HttpGet]
+         [AbpAuthorize]
         public async Task<BankAccountStatementDto> BankAccountStatement(long bankAccountId, DateTime startDate, DateTime endDate)
         {
             using (CurrentUnitOfWork.DisableFilter(nameof(IMustHavePeriod)))
@@ -391,6 +397,7 @@ namespace FinanceManagement.APIs.BankAccounts
 
         }
         [HttpGet]
+         [AbpAuthorize]
         public async Task<BankAccountStatementDto> BankAccountStatementByPeriod(long bankAccountId, DateTime startDate, DateTime endDate)
         {
             var bankAccount = await WorkScope.GetAsync<BankAccount>(bankAccountId);
@@ -574,7 +581,7 @@ namespace FinanceManagement.APIs.BankAccounts
 
         }
 
-
+        [AbpAuthorize(PermissionNames.Account_Directory_BankAccount_Edit)]
         public async Task<string> EditBalanace(ActiveBankAccountDto input)
         {
             if (!await _permissionChecker.IsGrantedAsync(PermissionNames.Account_Directory_BankAccount_EditBaseBalanace))

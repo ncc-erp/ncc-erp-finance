@@ -10,15 +10,20 @@ using FinanceManagement.APIs.BTransactionLogs.Dtos;
 using FinanceManagement.Paging;
 using FinanceManagement.Extension;
 using Abp.Linq.Extensions;
+using Abp.Authorization;
+using FinanceManagement.Authorization;
+
 
 namespace FinanceManagement.APIs.BTransactionLogs
 {
+    [AbpAuthorize]
     public class BTransactionLogAppService : FinanceManagementAppServiceBase
     {
         public BTransactionLogAppService(IWorkScope workScope) : base(workScope)
         {
         }
         [HttpPost]
+        [AbpAuthorize(PermissionNames.Finance_BĐSD)]
         public async Task<GridResult<BTransactionLogDto>> GetAllPaging(BTransactionLogGridParam gridParams)
         {
             var query = WorkScope.GetAll<BTransactionLog>()

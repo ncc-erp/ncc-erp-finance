@@ -25,6 +25,7 @@ using DocumentFormat.OpenXml.Wordprocessing;
 
 namespace FinanceManagement.APIs.Commons
 {
+    [AbpAuthorize]
     public class CommonAppService : FinanceManagementAppServiceBase
     {
         private readonly ICommonManager _commonManager;

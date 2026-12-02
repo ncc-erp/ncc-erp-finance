@@ -45,6 +45,7 @@ using System.Threading.Tasks;
 
 namespace FinanceManagement.APIs.DashBoards
 {
+    [AbpAuthorize]
     public class DashBoardAppService : FinanceManagementAppServiceBase
     {
         private const string RATE_STRING = "Tỷ giá";
