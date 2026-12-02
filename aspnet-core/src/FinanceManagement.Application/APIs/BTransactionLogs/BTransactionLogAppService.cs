@@ -13,12 +13,14 @@ using Abp.Linq.Extensions;
 
 namespace FinanceManagement.APIs.BTransactionLogs
 {
+    [AbpAuthorize]
     public class BTransactionLogAppService : FinanceManagementAppServiceBase
     {
         public BTransactionLogAppService(IWorkScope workScope) : base(workScope)
         {
         }
         [HttpPost]
+        [AbpAuthorize(PermissionNames.Finance_BĐSD)]
         public async Task<GridResult<BTransactionLogDto>> GetAllPaging(BTransactionLogGridParam gridParams)
         {
             var query = WorkScope.GetAll<BTransactionLog>()
