@@ -55,6 +55,7 @@ namespace FinanceManagement.APIs.Auditlog
         }
         
         [HttpGet]
+         [AbpAuthorize]
         public async Task<List<GetAllEmailAddressInAuditLogDto>> GetAllEmailAddressInAuditLog()
         {
             var userIdInAuditLog = await WorkScope.GetAll<AuditLog>().Where(s => s.UserId != null)
