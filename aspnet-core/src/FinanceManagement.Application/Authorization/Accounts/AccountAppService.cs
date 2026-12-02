@@ -1,3 +1,4 @@
+using System;
 using System.Threading.Tasks;
 using Abp.Configuration;
 using Abp.Zero.Configuration;
@@ -40,7 +41,7 @@ namespace FinanceManagement.Authorization.Accounts
        
         public async Task<RegisterOutput> Register(RegisterInput input)
         {
-           
+          throw new NotImplementedException();      
         }
     }
 }
