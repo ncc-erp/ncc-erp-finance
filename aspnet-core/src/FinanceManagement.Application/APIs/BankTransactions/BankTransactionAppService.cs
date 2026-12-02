@@ -314,11 +314,15 @@ namespace FinanceManagement.APIs.BankTransactions
             }
             return result;
         }
+        
+        [AbpAuthorize(PermissionNames.Finance_BankTransaction)]
         public async Task<List<DetailBankTransactionDto>> GetAll()
         {
             var query = GetAllTransactions();
             return await query.ToListAsync();
         }
+        
+        [AbpAuthorize(PermissionNames.Finance_BankTransaction)]
         public async Task<List<BankAccountOption>> GetAllFromBankAccountInTransaction()
         {
             return await GetAllTransactions()
@@ -340,6 +344,8 @@ namespace FinanceManagement.APIs.BankTransactions
                 .OrderBy(s => Math.Abs(s.AccountTypeEnum - Enums.AccountTypeEnum.COMPANY))
                 .ToListAsync();
         }
+        
+        [AbpAuthorize(PermissionNames.Finance_BankTransaction)]
         public async Task<List<BankAccountOption>> GetAllToBankAccountInTransaction()
         {
             return await GetAllTransactions()
@@ -591,6 +597,7 @@ namespace FinanceManagement.APIs.BankTransactions
 
         }
         [HttpPost]
+        [AbpAuthorize(PermissionNames.Finance_BankTransaction)]
         public async Task<byte[]> NewExportExcel(GetAllPagingBankTransactionDto input)
         {
             var listData = await GetDataExportFile(input);
