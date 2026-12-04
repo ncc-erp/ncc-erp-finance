@@ -17,7 +17,7 @@ using Microsoft.Extensions.Configuration;
 namespace FinanceManagement.Configuration
 {
 
-    [AbpAuthorize]
+    
     public class ConfigurationAppService : FinanceManagementAppServiceBase, IConfigurationAppService
     {
         private readonly IConfiguration _appConfiguration;
@@ -27,8 +27,8 @@ namespace FinanceManagement.Configuration
             _appConfiguration = configuration;
         }
 
-        [AbpAllowAnonymous]
-        [AbpAuthorize(PermissionNames.Admin_Configuration_View)]
+       
+      
         public async Task<LoginSettingDto> GetLoginSetting()
         {
             return new LoginSettingDto
@@ -84,50 +84,73 @@ namespace FinanceManagement.Configuration
         {
             await MySettingManager.UpdateRequestChiSetting(input);
         }
+
+		 [AbpAuthorize(PermissionNames.Admin_Configuration)]
         public async Task<string> GetDefaultMaLoaiThuBanNgoaiTe()
         {
             return await MySettingManager.GetDefaultMaLoaiThuBanNgoaiTe();
         }
+
+		 [AbpAuthorize(PermissionNames.Admin_Configuration)]
         public async Task SetDefaultMaLoaiThuBanNgoaiTe(DefaultIncomingEntryTypeDto input)
         {
             await MySettingManager.SetDefaultMaLoaiThuBanNgoaiTe(input.Id);
         }
+
+		 [AbpAuthorize(PermissionNames.Admin_Configuration)]
         public async Task ClearDefaultMaLoaiThuBanNgoaiTe()
         {
             await MySettingManager.SetDefaultMaLoaiThuBanNgoaiTe(default);
         }
+
+		 [AbpAuthorize(PermissionNames.Admin_Configuration)]
         public async Task<string> GetDefaultMaLoaiThuKhachHangBonus()
         {
             return await MySettingManager.GetDefaultMaLoaiThuKhachHangBonus();
         }
+
+		 [AbpAuthorize(PermissionNames.Admin_Configuration)]
         public async Task SetDefaultMaLoaiThuKhachHangBonus(DefaultIncomingEntryTypeDto input)
         {
             await MySettingManager.SetDefaultMaLoaiThuKhachHangBonus(input.Id);
         }
+
+		 [AbpAuthorize(PermissionNames.Admin_Configuration)]
         public async Task ClearDefaultMaLoaiThuKhachHangBonus()
         {
             await MySettingManager.SetDefaultMaLoaiThuKhachHangBonus(default);
         }
+
+		 [AbpAuthorize(PermissionNames.Admin_Configuration)]
         public async Task<string> GetDefaultMaLoaiMuaNgoaiTe()
         {
             return await MySettingManager.GetDefaultMaLoaiMuaNgoaiTe();
         }
+
+		 [AbpAuthorize(PermissionNames.Admin_Configuration)]
         public async Task SetDefaultMaLoaiMuaNgoaiTe(DefaultIncomingEntryTypeDto input)
         {
             await MySettingManager.SetDefaultMaLoaiMuaNgoaiTe(input.Id);
         }
+
+		 [AbpAuthorize(PermissionNames.Admin_Configuration)]
         public async Task ClearDefaultMaLoaiMuaNgoaiTe()
         {
             await MySettingManager.SetDefaultMaLoaiMuaNgoaiTe(default);
         }
+
+		 [AbpAuthorize(PermissionNames.Admin_Configuration)]
         public async Task<string> GetDefaultLoaiThuIdKhiChiChuyenDoi()
         {
             return await MySettingManager.GetDefaultLoaiThuIdKhiChiChuyenDoi();
         }
+
+		 [AbpAuthorize(PermissionNames.Admin_Configuration)]
         public async Task SetDefaultLoaiThuIdKhiChiChuyenDoi(DefaultIncomingEntryTypeDto input)
         {
             await MySettingManager.SetDefaultLoaiThuIdKhiChiChuyenDoi(input.Id);
         }
+		 [AbpAuthorize(PermissionNames.Admin_Configuration)]
         public async Task ClearDefaultLoaiThuIdKhiChiChuyenDoi()
         {
             await MySettingManager.SetDefaultLoaiThuIdKhiChiChuyenDoi(default);
@@ -188,6 +211,7 @@ namespace FinanceManagement.Configuration
         }
 
 
+        [AbpAuthorize(PermissionNames.Admin_Configuration)]
         public async Task<OutputEspecialIncomingEntryTypeDto> GetEspecialIncomingEntryType()
         {
             var debtClient = await MySettingManager.GetDebtClientAsync();
@@ -236,6 +260,8 @@ namespace FinanceManagement.Configuration
 
             return IncomingEntryType.IsActive ? "Active" : "Inactive";
         }
+
+		 [AbpAuthorize(PermissionNames.Admin_Configuration)]
         public async Task<OutcomingSalaryDto> GetOutcomingSalary()
         {
             var bankAccountId = await MySettingManager.GetOutcomingSalary();
@@ -244,38 +270,54 @@ namespace FinanceManagement.Configuration
                 BankAccountId = bankAccountId
             };
         }
+
+		 [AbpAuthorize(PermissionNames.Admin_Configuration)]
         public async Task SetOutcomingSalary(OutcomingSalaryDto input)
         {
             await MySettingManager.SetToBankAcountFromOutcomingSalary(input.BankAccountId);
         }
+
+		 [AbpAuthorize(PermissionNames.Admin_Configuration)]
         public async Task ClearDefaultToBankAccount()
         {
             await MySettingManager.SetToBankAcountFromOutcomingSalary("");
         }
+
+		 [AbpAuthorize(PermissionNames.Admin_Configuration)]
         public async Task<string> GetDeviantCode()
         {
             var res = await MySettingManager.GetDeviantClientAsync();
             return res.Code;
         }
+
+		 [AbpAuthorize(PermissionNames.Admin_Configuration)]
         public async Task<bool> GetAllowChangeEntityInPeriodClosed()
         {
             await Task.CompletedTask;
             return MySettingManager.GetAllowChangeEntityInPeriodClosed();
         }
+
+		 [AbpAuthorize(PermissionNames.Admin_Configuration)]
         public async Task SetAllowChangeEntityInPeriodClosed(string config)
         {
             await Task.CompletedTask;
             MySettingManager.SetAllowChangeEntityInPeriodClosed(config);
         }
+
+		 [AbpAuthorize(PermissionNames.Admin_Configuration)]
         public async Task<bool> GetEnableCrawlBTransactionNoti()
         {
             var setting = await MySettingManager.GetEnableCrawlBTransactionNoti();
             return bool.Parse(setting);
         }
+
+		 [AbpAuthorize(PermissionNames.Admin_Configuration)]
         public async Task SetEnableCrawlBTransactionNoti(bool isEnable)
         {
             await MySettingManager.SetEnableCrawlBTransactionNoti(isEnable);
         }
+
+		 [AbpAuthorize(PermissionNames.Admin_Configuration)]
         public InternalToolConfigDto GetHrmConfig()
         {
             return new InternalToolConfigDto()
@@ -284,8 +326,6 @@ namespace FinanceManagement.Configuration
                 SecurityCode = _appConfiguration.GetValue<string>("HRMService:SecurityCode")
             };
         }
-
-
 
         [AbpAuthorize(PermissionNames.Admin_Configuration_EditKomuSetting)]
         public async Task ChangeNotifyChannel(NotifyToChannelDto input)

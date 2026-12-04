@@ -106,6 +106,7 @@ namespace FinanceManagement.Helper
             return info;
         }
     }
+    
     public class BTransInfo
     {
         public string AccountNumber { get; set; }
