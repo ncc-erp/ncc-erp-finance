@@ -3254,7 +3254,7 @@ export class CreateUserDto implements ICreateUserDto {
     isActive: boolean;
     roleNames: string[] | undefined;
     password: string | undefined;
-    komuUserId: number | undefined;
+    komuUserId: string | undefined;
     constructor(data?: ICreateUserDto) {
         if (data) {
             for (var property in data) {
@@ -3321,7 +3321,7 @@ export interface ICreateUserDto {
     isActive: boolean;
     roleNames: string[] | undefined;
     password: string | undefined;
-    komuUserId: number | undefined;
+    komuUserId: string | undefined;
 }
 
 export class UserDto implements IUserDto {
@@ -3336,7 +3336,7 @@ export class UserDto implements IUserDto {
     roleNames: string[] | undefined;
     komuUserName: string | undefined;
     id: number;
-    komuUserId: number | undefined;
+    komuUserId: string | undefined;
 
     constructor(data?: IUserDto) {
         if (data) {
@@ -3416,7 +3416,7 @@ export interface IUserDto {
     roleNames: string[] | undefined;
     id: number;
     komuUserName: string | undefined;
-    komuUserId: number | undefined;
+    komuUserId: string | undefined;
 }
 
 export class RoleDtoListResultDto implements IRoleDtoListResultDto {
