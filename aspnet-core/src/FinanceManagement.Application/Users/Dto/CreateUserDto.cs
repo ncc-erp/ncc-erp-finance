@@ -36,7 +36,7 @@ namespace FinanceManagement.Users.Dto
         [DisableAuditing]
         public string Password { get; set; }
 
-        public long KomuUserId { get; set; }
+        public string KomuUserId { get; set; }
 
         public void Normalize()
         {
