@@ -91,7 +91,7 @@ namespace FinanceManagement.Core.Tests.Helper
         }
 
          [Fact]
-        public void ExtractBTransaction_USD()
+        public void ExtractBTransaction_USD2()
         {
 
             // Arrange
