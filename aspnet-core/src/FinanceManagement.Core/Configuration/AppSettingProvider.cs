@@ -21,7 +21,7 @@ namespace FinanceManagement.Configuration
                 new SettingDefinition(AppSettingNames.EnableNormalLogin,"false",scopes:SettingScopes.Application|SettingScopes.Tenant),
                 new SettingDefinition(AppSettingNames.UiTheme, "red", scopes: SettingScopes.Application | SettingScopes.Tenant | SettingScopes.User, isVisibleToClients: true),
                 new SettingDefinition(AppSettingNames.ClientAppId,"ClientAppId",scopes:SettingScopes.Application| SettingScopes.Tenant),
-                new SettingDefinition(AppSettingNames.SecretKey, "SecretKey", scopes: SettingScopes.Application | SettingScopes.Tenant, isVisibleToClients: true),
+                new SettingDefinition(AppSettingNames.SecretKey, "SecretKey", scopes: SettingScopes.Application | SettingScopes.Tenant),
                 new SettingDefinition(AppSettingNames.UserBot,"UserBot",scopes:SettingScopes.Application |SettingScopes.Tenant),
                 new SettingDefinition(AppSettingNames.PasswordBot,"PasswordBot",scopes:SettingScopes.Application |SettingScopes.Tenant),
                 new SettingDefinition(AppSettingNames.KomuUrl,"KomuUrl",scopes:SettingScopes.Application |SettingScopes.Tenant),
