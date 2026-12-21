@@ -3,13 +3,10 @@ using FinanceManagement.Managers.Invoices.Dtos;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
 using FinanceManagement.Enums;
 using Abp.Linq.Extensions;
-using static FinanceManagement.Managers.Invoices.Dtos.InvoiceAndIncomByAccountDto;
 using FinanceManagement.APIs.Invoices.Dto;
 using FinanceManagement.IoC;
-using FinanceManagement.APIs.RevenueManageds.Dto;
 using FinanceManagement.Paging;
 
 namespace FinanceManagement.APIs.Invoices
