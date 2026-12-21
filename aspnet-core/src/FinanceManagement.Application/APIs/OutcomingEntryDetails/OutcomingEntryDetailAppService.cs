@@ -108,13 +108,18 @@ namespace FinanceManagement.APIs.OutcomingEntryDetails
         [AbpAuthorize(PermissionNames.Finance_OutcomingEntry_OutcomingEntryDetail_TabDetailInfo_Edit)]
         public async Task<GetOutcomingEntryDetailDto> Update(GetOutcomingEntryDetailDto input)
         {
+            var outcomingEntryDetail = await WorkScope.GetAsync<OutcomingEntryDetail>(input.Id);
+            if (outcomingEntryDetail.OutcomingEntryId != input.OutcomingEntryId)
+            {
+                throw new UserFriendlyException($"Chi tiết Request Chi ko hợp lệ: {outcomingEntryDetail.OutcomingEntryId} != {input.OutcomingEntryId}");
+            }
+
             var outcomingEntry = await WorkScope.GetAsync<OutcomingEntry>(input.OutcomingEntryId);
             if (outcomingEntry.WorkflowStatus.Code != Constants.WORKFLOW_STATUS_START)
             {
                 throw new UserFriendlyException("Chỉ có thể chỉnh sửa khi Request Chi có trạng thái New");
-            }
+            }           
 
-            var outcomingEntryDetail = await WorkScope.GetAsync<OutcomingEntryDetail>(input.Id);
             await WorkScope.UpdateAsync(ObjectMapper.Map(input, outcomingEntryDetail));
             await CurrentUnitOfWork.SaveChangesAsync();
 

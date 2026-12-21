@@ -187,6 +187,8 @@ namespace FinanceManagement.Configuration
                 Url_UserInfo = _appConfiguration.GetValue<string>("Oauth2Mezon:BaseAddress"),
             };
         }
+
+        [AbpAuthorize(PermissionNames.Admin_Configuration)]
         public async Task ChangeLoginSetting(ConfigEnableLogin input)
         {
             await SettingManager.ChangeSettingForApplicationAsync(AppSettingNames.EnableLoginGoogle, input.EnableLoginGoogle.ToString());

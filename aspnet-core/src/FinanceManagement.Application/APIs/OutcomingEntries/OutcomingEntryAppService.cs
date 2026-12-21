@@ -188,6 +188,8 @@ namespace FinanceManagement.APIs.OutcomingEntries
             if (outcomingEntry.WorkflowStatus.Code != FinanceManagementConsts.WORKFLOW_STATUS_START)
                 throw new UserFriendlyException("Không sửa được request có trạng thái khác Tạo Mới");
 
+            input.WorkflowStatusId = outcomingEntry.WorkflowStatusId;
+
             if (input.Value != outcomingEntry.Value)
             {
                 bool hasOutcomingDetail = await _outcomingEntryManager.IsOutcomingEntryHasDetail(input.Id);
