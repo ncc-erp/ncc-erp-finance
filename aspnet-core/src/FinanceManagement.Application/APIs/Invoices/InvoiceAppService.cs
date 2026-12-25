@@ -198,6 +198,7 @@ namespace FinanceManagement.APIs.Invoices
             return await _invoiceManager.GetById(id);
         }
         [HttpGet]
+        [AbpAuthorize(PermissionNames.Finance_Invoice)]
         public async Task<List<GetInvoiceByAccountIdDto>> GetListInvoiceByAccountId(long accountId)
         {
             return await _invoiceManager.GetListInvoiceByAccountId(accountId);
@@ -209,12 +210,13 @@ namespace FinanceManagement.APIs.Invoices
             await _invoiceManager.Delete(id);
             return "Deleted Successfully";
         }
-        [HttpGet]
+        [HttpGet]        
         public async Task<CheckSetDoneInvoiceDto> CheckSetDoneInvoice(long invoiceId)
         {
             return await _invoiceManager.CheckSetDoneInvoice(invoiceId);
         }
         [HttpPost]
+        [AbpAuthorize(PermissionNames.Finance_Invoice_EditStatusInvoice)]
         public async Task SetDoneInvoice(long invoiceId)
         {
             using (CurrentUnitOfWork.DisableFilter(nameof(IMustHavePeriod)))
