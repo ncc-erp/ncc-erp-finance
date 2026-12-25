@@ -26,6 +26,7 @@ using System.Threading.Tasks;
 
 namespace FinanceManagement.APIs.BankTransactions
 {
+    [AbpAuthorize(PermissionNames.Finance_BankTransaction)]
     public class BankTransactionAppService : FinanceManagementAppServiceBase
     {
         private readonly IMyUserManager _myUserManager;

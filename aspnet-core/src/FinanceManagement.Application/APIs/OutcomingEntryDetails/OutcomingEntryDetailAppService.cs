@@ -29,7 +29,8 @@ using System.Threading.Tasks;
 
 namespace FinanceManagement.APIs.OutcomingEntryDetails
 {
-    [AbpAuthorize]
+    
+    [AbpAuthorize(PermissionNames.Finance_OutcomingEntry_OutcomingEntryDetail)]
     public class OutcomingEntryDetailAppService : FinanceManagementAppServiceBase
     {
         private readonly IOutcomingEntryManager _outcomgingEntryManager;
@@ -260,6 +261,7 @@ namespace FinanceManagement.APIs.OutcomingEntryDetails
         }
 
         [HttpPost]
+        [AbpAuthorize(PermissionNames.Finance_OutcomingEntry_OutcomingEntryDetail_TabRelatedBankTransaction_LinkToBTrans)]
         // OE status = New
         public async Task<BankTransactionDto> AddBankTransaction(BankTransactionDto input, long outcomingEntryId)
         {
@@ -344,6 +346,7 @@ namespace FinanceManagement.APIs.OutcomingEntryDetails
 
         [HttpPost]
         // OE Status = Approved
+        [AbpAuthorize(PermissionNames.Finance_OutcomingEntry_OutcomingEntryDetail_TabRelatedBankTransaction_LinkToBTrans)]
         public async Task AddMultipleTransactions(long outcomingEntryId, CreateTransactionsDto input)
         {
             var outcomingEntry = await WorkScope.GetAsync<OutcomingEntry>(outcomingEntryId);

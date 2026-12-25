@@ -29,7 +29,8 @@ using FinanceManagement.Ncc;
 
 namespace FinanceManagement.APIs.BankAccounts
 {
-    [AbpAuthorize]
+    
+    [AbpAuthorize(PermissionNames.Account_Directory_BankAccount_View)]
     public class BankAccountAppService : FinanceManagementAppServiceBase
     {
         private readonly IPeriodManager _periodManager;

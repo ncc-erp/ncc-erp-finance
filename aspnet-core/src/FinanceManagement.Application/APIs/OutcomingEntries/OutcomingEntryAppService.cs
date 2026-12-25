@@ -404,10 +404,7 @@ namespace FinanceManagement.APIs.OutcomingEntries
                 .ToList();
         }
 
-        private IQueryable<CurrencyConvert> IQueryCurrencyConvert()
-        {
-            return WorkScope.GetAll<CurrencyConvert>().Where(s => s.DateAt < new DateTime(2000, 1, 1));
-        }
+ 
         [HttpGet]
         [AbpAuthorize(PermissionNames.Finance_OutcomingEntry_View)]
         public async Task<bool> IsOutcomingEntryHasDetail(long outcomingEntryId)
@@ -450,25 +447,6 @@ namespace FinanceManagement.APIs.OutcomingEntries
             return result;
         }
 
-        [HttpGet]
-        public async Task<string> UpdateValueForAllOutcomingEntry()
-        {
-            var oeDetail = WorkScope.GetAll<OutcomingEntryDetail>();
-            var listUpdate = await (from oe in WorkScope.GetAll<OutcomingEntry>()
-                                    select new
-                                    {
-                                        OutcomingEntryId = oe.Id,
-                                        NewValue = oeDetail.Where(x => x.OutcomingEntryId == oe.Id).Sum(x => x.Total)
-                                    }).ToListAsync();
-
-            foreach (var oe in listUpdate)
-            {
-                var outcoming = await WorkScope.GetAsync<OutcomingEntry>(oe.OutcomingEntryId);
-                outcoming.Value = oe.NewValue;
-                await WorkScope.UpdateAsync(outcoming);
-            }
-            return $"Đã cập nhật value cho {listUpdate.Count()} Request Chi";
-        }
 
         [HttpDelete]
         [AbpAuthorize(PermissionNames.Finance_OutcomingEntry_Delete)]
@@ -477,6 +455,7 @@ namespace FinanceManagement.APIs.OutcomingEntries
             await _outcomingEntryManager.Delete(id);
         }
         [HttpGet]
+        [AbpAuthorize(PermissionNames.Finance_OutcomingEntry_View)]
         public async Task<GetOutcomingEntryDto> Get(long id)
         {
             return await _tempOutcomingEntryManager.GetRootOutcomingEntry(id);
@@ -615,19 +594,19 @@ namespace FinanceManagement.APIs.OutcomingEntries
             return await _tempOutcomingEntryManager.GetRequestChangeOutcomingEntry(tempOutcomingEntryId);
         }
         [HttpGet]
-       // [AbpAuthorize(PermissionNames.Finance_TempOutcomingEntry_ViewRequestChange)]
+        [AbpAuthorize(PermissionNames.Finance_OutcomingEntry_View, PermissionNames.Finance_OutcomingEntry_ViewOnlyMe)]
         public async Task<GetRequestChangeOutcomingEntryDetailDto> GetRequestChangeOutcomingEntryDetail(long tempOutcomingEntryId)
         {
             return await _tempOutcomingEntryManager.GetRequestChangeOutcomingEntryDetail(tempOutcomingEntryId);
         }
         [HttpPost]
-       // [AbpAuthorize(PermissionNames.Finance_TempOutcomingEntry_UpdateTemp)]
+        [AbpAuthorize(PermissionNames.Finance_OutcomingEntry_View, PermissionNames.Finance_OutcomingEntry_ViewOnlyMe)]
         public async Task<RequestChangeOutcomingEntryInfoDto> SaveTempOutCommingEntry(UpdateTempOutcomingEntryDto input)
         {
             return await _tempOutcomingEntryManager.SaveTempOutCommingEntry(input);
         }
         [HttpGet]
-      //  [AbpAuthorize(PermissionNames.Finance_TempOutcomingEntry_SendRequestChange)]
+        [AbpAuthorize(PermissionNames.Finance_OutcomingEntry_View, PermissionNames.Finance_OutcomingEntry_ViewOnlyMe)]
         public async Task SendTemp(long tempOutcomingEntryId)
         {
             var transitionName = await _tempOutcomingEntryManager.SendTemp(tempOutcomingEntryId);
@@ -635,7 +614,7 @@ namespace FinanceManagement.APIs.OutcomingEntries
             _mezonNotification.NotifyRequestChangePending(tempOutcomingEntryId, transitionName);
         }
         [HttpGet]
-       // [AbpAuthorize(PermissionNames.Finance_TempOutcomingEntry_RejectMyRequestChange, PermissionNames.Finance_TempOutcomingEntry_RejectAllRequestChange)]
+        [AbpAuthorize(PermissionNames.Finance_OutcomingEntry_View, PermissionNames.Finance_OutcomingEntry_ViewOnlyMe)]
         public async Task RejectTemp(long tempOutcomingEntryId)
         {
             var transitionName = await _tempOutcomingEntryManager.RejectTemp(tempOutcomingEntryId);
@@ -643,7 +622,7 @@ namespace FinanceManagement.APIs.OutcomingEntries
             _mezonNotification.NotifyRequestChangeReject(tempOutcomingEntryId, transitionName);
         }
         [HttpGet]
-     //   [AbpAuthorize(PermissionNames.Finance_TempOutcomingEntry_ApproveRequestChange)]
+        [AbpAuthorize(PermissionNames.Finance_OutcomingEntry_View, PermissionNames.Finance_OutcomingEntry_ViewOnlyMe)]
         public async Task ApproveTemp(long tempOutcomingEntryId)
         {
             var transitionName = await _tempOutcomingEntryManager.ApprovedTemp(tempOutcomingEntryId);
@@ -651,36 +630,37 @@ namespace FinanceManagement.APIs.OutcomingEntries
             _mezonNotification.NotifyRequestChangeApprove(tempOutcomingEntryId, transitionName);
         }
         [HttpPost]
-     //   [AbpAuthorize(PermissionNames.Finance_TempOutcomingEntry_CreateTempDetail)]
+        [AbpAuthorize(PermissionNames.Finance_OutcomingEntry_View, PermissionNames.Finance_OutcomingEntry_ViewOnlyMe)]
         public async Task CreateTempOutcomingEntryDetail(CreateTempOutcomingEntryDetailDto input)
         {
             await _tempOutcomingEntryManager.CreateTempOutcomingEntryDetail(input);
         }
         [HttpPost]
-       // [AbpAuthorize(PermissionNames.Finance_TempOutcomingEntry_EditTempDetail)]
+        [AbpAuthorize(PermissionNames.Finance_OutcomingEntry_View, PermissionNames.Finance_OutcomingEntry_ViewOnlyMe)]
         public async Task UpdateTempOutcomingEntryDetail(UpdateTempOutcomingEntryDetailDto input)
         {
             await _tempOutcomingEntryManager.UpdateTempOutcomingEntryDetail(input);
         }
         [HttpDelete]
-        //[AbpAuthorize(PermissionNames.Finance_TempOutcomingEntry_DeleteTempDetail)]
+        [AbpAuthorize(PermissionNames.Finance_OutcomingEntry_View, PermissionNames.Finance_OutcomingEntry_ViewOnlyMe)]
         public async Task DeleteTempOutcomingEntryDetail(long tempOutcomingEntryDetailId)
         {
             await _tempOutcomingEntryManager.DeleteTempOutcomingEntryDetail(tempOutcomingEntryDetailId);
         }
         [HttpGet]
-        //[AbpAuthorize(PermissionNames.Finance_TempOutcomingEntry_RevertTempDetail)]
+        [AbpAuthorize(PermissionNames.Finance_OutcomingEntry_View, PermissionNames.Finance_OutcomingEntry_ViewOnlyMe)]
         public async Task RevertTempOutcomingDetailByRootId(long rootOutcomingEntryDetailId, long rootOutcomingEntryId)
         {
             await _tempOutcomingEntryManager.RevertTempOutcomingDetailByRootId(rootOutcomingEntryDetailId, rootOutcomingEntryId);
         }
         [HttpGet]
-        //[AbpAuthorize(PermissionNames.Finance_TempOutcomingEntry_ViewRequestChange)]
+        [AbpAuthorize(PermissionNames.Finance_OutcomingEntry_View, PermissionNames.Finance_OutcomingEntry_ViewOnlyMe)]
         public async Task<bool> CheckTempOutcomingEntryApproved(long tempId)
         {
             return await _tempOutcomingEntryManager.CheckTempOutcomingEntryApproved(tempId);
         }
         [HttpGet]
+        [AbpAuthorize(PermissionNames.Finance_OutcomingEntry_View, PermissionNames.Finance_OutcomingEntry_ViewOnlyMe)]
         public async Task<RequestChangeOutcomingEntryInfoDto> ViewHistoryChangeOutcomingEntry(long tempId)
         {
             var tempInfo = await WorkScope.GetAll<TempOutcomingEntry>()
@@ -698,6 +678,7 @@ namespace FinanceManagement.APIs.OutcomingEntries
             }
         }
         [HttpGet]
+        [AbpAuthorize(PermissionNames.Finance_OutcomingEntry_View, PermissionNames.Finance_OutcomingEntry_ViewOnlyMe)]
         public async Task<GetRequestChangeOutcomingEntryDetailDto> ViewHistoryChangeOutcomingEntryDetail(long tempId)
         {
             var tempInfo = await WorkScope.GetAll<TempOutcomingEntry>()
@@ -735,28 +716,7 @@ namespace FinanceManagement.APIs.OutcomingEntries
             return "PC_" + now.Year + "_" + now.Month + "_" + (valueUpInYear + 1).ToString();
         }
 
-        [HttpGet]
-        public async Task<string> CFOTransfer()
-        {
-            var allRequestApproved = WorkScope.GetAll<OutcomingEntry>().Where(x => x.WorkflowStatus.Code == Constants.WORKFLOW_STATUS_PENDINGCFO);
-
-            var approveStatusId = await WorkScope.GetAll<WorkflowStatus>().Where(x => x.Code == Constants.WORKFLOW_STATUS_TRANSFERED).FirstOrDefaultAsync();
-
-            foreach (var rq in allRequestApproved)
-            {
-                rq.WorkflowStatusId = approveStatusId.Id;
-                await WorkScope.UpdateAsync(rq);
-            }
-            var message = new StringBuilder()
-                .AppendLine($"Chào bạn, CFO vừa mới chuyển tiền cho **{allRequestApproved.Count()}** Request")
-                .AppendLine($"{_options.Value.ClientRootAddress}app/expenditure-request?pageNumber=1&pageSize=20&searchText=&filterItems=[]&status=TRANSFERED")
-                .ToString();
-
-            _komuNotification.NotifyWithMessage(message);
-            _mezonNotification.NotifyWithMessage(message);
-
-            return $"Đã xuất tiền {allRequestApproved.Count()} Request Chi";
-        }
+       
 
         [HttpPost]
         [AbpAuthorize(PermissionNames.Finance_BankTransaction_Create)]
@@ -834,6 +794,7 @@ namespace FinanceManagement.APIs.OutcomingEntries
         }
 
         [HttpGet]
+        [AbpAuthorize(PermissionNames.Finance_OutcomingEntry_View, PermissionNames.Finance_OutcomingEntry_ViewOnlyMe)]
         public async Task RemindCFO()
         {
             var countApproved = await WorkScope.GetAll<OutcomingEntry>()
@@ -912,6 +873,7 @@ namespace FinanceManagement.APIs.OutcomingEntries
             }
         }
 
+        [AbpAuthorize(PermissionNames.Finance_OutcomingEntry_View, PermissionNames.Finance_OutcomingEntry_ViewOnlyMe)]
         public async Task<IActionResult> GetFiles(long outcomingEntryId)
         {
             try
@@ -1108,12 +1070,14 @@ namespace FinanceManagement.APIs.OutcomingEntries
         }
 
         [HttpPost]
+        [AbpAuthorize(PermissionNames.Finance_OutcomingEntry_Clone)]
         public async Task<long> CloneOutcomingEntry(CloneOutcomeDto input)
         {
             return await _outcomingEntryManager.CloneOutcomingEntry(input);
         }
 
         [HttpPut]
+        [AbpAuthorize(PermissionNames.Finance_OutcomingEntry_UpdateBranch)]
         public async Task<UpdateRequestBranchDto> ForceUpdateBranch(UpdateRequestBranchDto input)
         {
             var outcomingEntry = WorkScope.GetAll<OutcomingEntry>()

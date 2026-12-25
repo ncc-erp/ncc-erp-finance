@@ -22,7 +22,7 @@ namespace FinanceManagement.APIs.TransitionPermissions
 
         //create transition permission, validate transitionID && RoleId in a line
         [HttpPost]
-        //[AbpAuthorize(PermissionNames.Admin_TransitionPermission_Create)]
+        [AbpAuthorize(PermissionNames.Admin_WorkflowStatus_Create)]
         public async Task<TransitionPermissionDto> Create(TransitionPermissionDto input)
         {
             var isExist = await WorkScope.GetAll<WorkflowStatusTransitionPermission>().AnyAsync(x => x.TransitionId == input.TransitionId && x.RoleId == input.RoleId);
@@ -32,9 +32,9 @@ namespace FinanceManagement.APIs.TransitionPermissions
             input.Id = await WorkScope.InsertAndGetIdAsync(ObjectMapper.Map<WorkflowStatusTransitionPermission>(input));
             return input;
         }
-        [HttpDelete]
-       // [AbpAuthorize(PermissionNames.Admin_TransitionPermission_Delete)]
 
+        [HttpDelete]
+        [AbpAuthorize(PermissionNames.Admin_WorkflowStatus_Create)]
         public async Task Delete(long id)
         {
             var permission = await WorkScope.GetAll<WorkflowStatusTransitionPermission>().FirstOrDefaultAsync(s => s.Id == id);
